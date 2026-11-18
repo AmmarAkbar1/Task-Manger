@@ -1,0 +1,19 @@
+:root{
+    font-size: 16px;
+    font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body{
+    background-color: #ffeb92;
+    margin: 0;
+}
+
+.toolBanner{
+    position: sticky;
+    background-color: #ffe263;
+    margin: 0;
+}
+
+.toolBanner p{
+    margin: 0;
+}
