@@ -19,8 +19,8 @@ catch(PDOException $e){
     die("". $e->getMessage());
 }
 if ($_SERVER["REQUEST_METHOD"] === "POST"){
-    $email = trim($_POST['email'] ?? '');
-    $password = trim($_POST['password'] ?? '');
+    $email = trim($_POST['email']);
+    $password = $_POST['password'];
 
     if (empty($email) || empty($password)) {
         $errorMessage = "Please fill in both fields.";
@@ -52,21 +52,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 </head>
 
 <body>
-    <div class="toolBanner">
-        <p>tools</p>
+    <div class="login">
+    <div class="board">
+        <h1 class="greeting">Welcome Back</h1>
+        <form method="post">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+            <br>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password">
+            <br>
+            <label for="submit"></label>
+            <button type="submit" id="submit">Log In</button>
+        </form>
+        <p>Don't have an Accout? <a href="register.php">Register here</a></p>
+        <?php if(!empty($errorMessage)) :?>
+            <p><?php echo $errorMessage?></p>
+        <?php endif; ?>
     </div>
-    <form method="post">
-        <label for="email">Email</label>
-        <input type="text" id="email" name="email">
-        <br>
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password">
-
-        <button type="submit">Log In</button>
-    </form>
-    <p>Don't have an Accout? <a href="register.php">Register here</a></p>
-    <?php if(!empty($errorMessage)) :?>
-        <p><?php echo $errorMessage?></p>
-    <?php endif; ?>
+    </div>
 </body>
 </HTML>

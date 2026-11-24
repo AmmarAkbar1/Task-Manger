@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             header("Location: main.php");
             exit;
         } 
-        catch (PDOException $e) {
+            catch (PDOException $e) {
             $errorMessage = "Registration failed: " . $e->getMessage();
         }
     }
@@ -41,24 +41,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </head>
 
 <body>
-    <div class="toolBanner">
-        <p>tools</p>
+    <div class="login">
+    <div class="board">
+        <h1 class="greeting">Sign Up</h1>
+        <form method="post">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username">
+            <br>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+            <br>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password">
+            <br>
+            <label for="submit"></label>
+            <button type="submit" id="submit">Register</button>
+        </form>
+
+        <p>Already have an account? <a href="login.php">Log In</a></p>
     </div>
-    <form method="post">
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username">
-        <br>
-        <label for="email">Email</label>
-        <input type="text" id="email" name="email">
-        <br>
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password">
-
-        <button type="submit">Register</button>
-    </form>
-
-    <?php
-        
-    ?>
+    </div>
 </body>
 </HTML>

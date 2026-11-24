@@ -1,11 +1,53 @@
 <?php
+    require_once "functions.php";
     session_start();
 
     $userid = $_SESSION["user_id"];
     $username = $_SESSION["username"];
 
-    function signOut(){
-        header("Location: login.php");
+    try{
+        $connString = "mysql:host=localhost;dbname=task_manager";
+        $username = "root";
+        $password = "";
+        $errorMessage = "";
+        // $port = "3306";
+
+        $pdo = new PDO($connString, $username, $password);
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date <= CURDATE() ORDER BY due_date, due_time");
+        $sql->execute([$userid]);
+        $todayTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
+
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date = CURDATE() + INTERVAL 1 DAY ORDER BY due_time");
+        $sql->execute([$userid]);
+        $tomorrowTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
+
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date > CURDATE() + INTERVAL 1 DAY ORDER BY due_time");
+        $sql->execute([$userid]);
+        $laterTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
+
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND (due_date IS NULL OR due_date = '') ORDER BY due_time");
+        $sql->execute([$userid]);
+        $wheneverTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
+
+        $pdo = null;
+    }
+    catch(PDOException $e){
+        die("". $e->getMessage());
+    }
+
+
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST"){
+        $action = $_POST["action"] ?? "";
+
+        switch ($action){
+            case "new_task": addTask(); break;
+            case "logout": logOut(); break;
+        }
+
+        header("Location: main.php");
         exit;
     }
 ?>
@@ -20,7 +62,37 @@
 <body>
     <div class="toolBanner">
         <p>tools</p>
+        <form method="POST">
+            <button type="submit" name="action" value="new_task">+</button>
+        </form>
     </div>
-    <a href="logout.php"><button>Sign Out</button></a>
+    
+    <div class="urgent">
+        <div class="dayboard">
+            <h1 class="boardlabel">Today</h1>
+            <?php boardTasks($todayTasks) ?>    
+        </div>
+
+        <div class="dayboard">
+            <h1 class="boardlabel">Tomorrow</h1>
+            <?php boardTasks($tomorrowTasks) ?>
+        </div>
+    </div>
+    
+    <div class="notUrgent">
+        <div class="dayboard">
+            <h1 class="boardlabel">Later</h1>
+            <?php boardTasks($laterTasks) ?>
+        </div>
+
+        <div class="dayboard">
+            <h1 class="boardlabel">No Date</h1>
+            <?php boardTasks($wheneverTasks) ?>
+        </div>
+    </div>
+
+    <form method="POST">
+        <button type="submit" name="action" value="logout">Sign Out</button>
+    </form>
 </body>
 </HTML>

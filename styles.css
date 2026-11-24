@@ -8,12 +8,222 @@ body{
     margin: 0;
 }
 
+.board{
+    height: 50vh;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: rgb(43, 22, 0); 
+
+    border: 10px, solid;
+    border-radius: 4px; 
+    background-color: rgb(171, 103, 32);
+    border-color: rgb(95, 50, 2);
+    box-shadow: 10px 10px 5px #333333;
+}
+
+.login{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.login form label {
+    display: inline-block;
+    width: 90px;
+    text-align: right;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+.login form input {
+    vertical-align: middle;
+    margin-top: 5px;
+    background-color: #ffe263;
+
+    border: 0;
+    border-radius: 3px;
+    padding: 3px;
+    box-shadow: 3px 2px 2px 1px #333333;
+}
+
+.login form input:focus{
+    outline: 0;
+}
+
+input:-webkit-autofill {
+    transition: background-color 999999s ease-in-out 0s;
+}
+
+.login form button{
+    /* display: block;
+    margin: 5px auto 0 auto; */
+    margin-top: 5px;
+    padding: 5px 15px 5px 15px;
+
+    background-color: #ffe263;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: 3px 2px 2px 1px #333333;
+    cursor: pointer;
+}
+
+.greeting{
+    font-size: 1.5em;
+}
+
 .toolBanner{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
     position: sticky;
+    top: 0;
+    z-index: 1000;
+
     background-color: #ffe263;
     margin: 0;
+    padding: 1em;
 }
 
 .toolBanner p{
     margin: 0;
+}
+
+.urgent{
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center;
+    margin: 0;
+}
+
+.notUrgent{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+
+.dayboard{
+    min-height: 50vh;
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center;
+    align-items: center; */
+
+    margin: 15px;
+
+    color: rgb(43, 22, 0); 
+
+    border: 10px, solid;
+    border-radius: 4px; 
+    background-color: rgb(171, 103, 32);
+    border-color: rgb(95, 50, 2);
+    box-shadow: 10px 10px 5px #333333;
+}
+
+.urgent .dayboard{
+    min-height: 50vh;
+    width: 40%;
+}
+
+.boardlabel{
+    font-size: 1.5em;
+    margin-left: 1em;
+    margin-bottom: 0.5em;
+}
+
+.task{
+    min-height: 130px;
+    width: 150px;
+    padding: 2px;
+
+    margin: 15px;
+    margin-top: 0;
+
+    color: rgb(43, 22, 0); 
+
+    /* border: 10px, solid; */
+    /* border-radius: 4px;  */
+    background-color:  #ffeb92;
+
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2), 
+                0 1px 2px rgba(0, 0, 0, 0.15);
+    
+    transform: rotate(-1.5deg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task:nth-child(even) {
+    transform: rotate(2.5deg);
+}
+.task:nth-child(3n) {
+    transform: rotate(-2.5deg);
+}
+.task:nth-child(5n) {
+    transform: rotate(3deg);
+}
+.task:nth-child(7n) {
+    transform: rotate(-5deg);
+}
+
+.actionGroup{
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.taskAction{
+    background-color: inherit;
+    display: inline;
+    border: 0;
+    padding-left: 0.3em;
+    margin: 0;
+    cursor: pointer;
+}
+
+.taskList {
+    display: flex;
+    flex-wrap: wrap;
+    /* gap: 10px; */
+    row-gap: 10px;
+    column-gap: 0px;
+    padding: 5px;
+}
+
+.title{
+    font-size: 14px;
+    margin: 0;
+    margin-top: 0.5em;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+    padding: 0;
+}
+
+.title.overdue, .time.overdue{
+    color: red;
+}
+
+.time{
+    margin: 0.5em;
+    font-size: 10px;
+    color: rgb(82, 66, 0);
+}
+
+.description{
+    margin: 0.5em;
+    font-size: 12px;
+}
+
+hr {
+    color: rgb(237, 203, 14);
+    background-color: rgb(243, 208, 9);
+    height: 1.5px;
+    width: 100%;
 }
