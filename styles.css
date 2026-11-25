@@ -161,6 +161,36 @@ input:-webkit-autofill {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.task.errands{
+    background-color: #a7d8ff;
+    color: #002d54;
+}
+
+.task.health{
+    background-color: #bbf7d0;
+    color: #064e3b;
+}
+
+.task.school{
+    background-color: #ffd1a9;
+    color: #4d2300;
+}
+
+.task.social{
+    background-color: #ffb3ba;
+    color: #4a0e17;
+}
+
+.task.work{
+    background-color: 	#e1cfff;
+    color: #2f1066;
+}
+
+.task.other{
+    background-color:  #fff785;
+    color: #3b2d00;
+}
+
 .task:nth-child(even) {
     transform: rotate(2.5deg);
 }

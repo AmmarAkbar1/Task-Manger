@@ -12,9 +12,6 @@
 
         $pdo = new PDO($connString, $username, $password);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-        $sql = "SELECT * FROM users";
-        $results = $pdo->query($sql);
     }
     catch(PDOException $e){
         die("". $e->getMessage());
@@ -62,6 +59,7 @@
             <option value="social">Social</option>
             <option value="work">Work</option>
             <option value="other">Other</option> 
+        </select>
 
         <label for="date">Deadline</label>
         <input type="date" name="date" id="date">

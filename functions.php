@@ -13,7 +13,18 @@
         header("Location: login.php");
         exit;
     }
+
+    function completeTask($pdo, $taskID) {
+        $sql = $pdo->prepare("UPDATE tasks SET status='completed' WHERE ID=?");
+        $sql->execute([$taskID]);
+    }
+
+    function removeTask($pdo, $taskID) {
+        $sql = $pdo->prepare("DELETE FROM tasks WHERE ID=?");
+        $sql->execute([$taskID]);
+    }
 ?>
+
 <?php function boardTasks($taskList){ ?>
     <div class="taskList">
         <?php foreach ($taskList as $task): 
@@ -23,14 +34,16 @@
             $hasDate = !empty($task['due_date']);
             $formatDate = date("j, M, Y", strtotime($task['due_date']));
             $formatTime = $hasTime ? date("H:i", strtotime($task['due_time'])) : "";
+            $taskColour = $task["category"];
         ?>
-            <div class="task">
+            <div class="task <?php echo $taskColour?>">
                 <form method="post">
                     <h1 class="title<?php echo $overdue ? " overdue": ""; ?>">
                         <?php echo $task["title"];?>
                     <span class="actionGroup">
                         <button type="submit" class="taskAction" name="action" value="complete_task">&check;</button>
                         <button type="submit" class="taskAction" name="action" value="remove_task">X</button></h1>
+                        <input type="hidden" name="taskId" value=<?php echo $task["id"]?>>
                     </span>
 
                     <p class="time<?php echo $overdue ? " overdue": ""; ?>">

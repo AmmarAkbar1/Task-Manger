@@ -15,23 +15,21 @@
         $pdo = new PDO($connString, $username, $password);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         
-        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date <= CURDATE() ORDER BY due_date, due_time");
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date <= CURDATE() AND status='in_progress' ORDER BY due_date, due_time");
         $sql->execute([$userid]);
         $todayTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date = CURDATE() + INTERVAL 1 DAY ORDER BY due_time");
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND status='in_progress' AND due_date = CURDATE() + INTERVAL 1 DAY ORDER BY due_time");
         $sql->execute([$userid]);
         $tomorrowTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date > CURDATE() + INTERVAL 1 DAY ORDER BY due_time");
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND status='in_progress' AND due_date > CURDATE() + INTERVAL 1 DAY ORDER BY due_time");
         $sql->execute([$userid]);
         $laterTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND (due_date IS NULL OR due_date = '') ORDER BY due_time");
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND status='in_progress' AND (due_date IS NULL OR due_date = '') ORDER BY due_time");
         $sql->execute([$userid]);
         $wheneverTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
-
-        $pdo = null;
     }
     catch(PDOException $e){
         die("". $e->getMessage());
@@ -41,10 +39,13 @@
 
     if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $action = $_POST["action"] ?? "";
+        $taskID = $_POST["taskId"] ?? 0;
 
         switch ($action){
             case "new_task": addTask(); break;
             case "logout": logOut(); break;
+            case "complete_task": completeTask($pdo, $taskID); break;
+            case "remove_task": removeTask($pdo, $taskID); break;
         }
 
         header("Location: main.php");
