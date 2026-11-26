@@ -1,5 +1,11 @@
 <?php
     session_start();
+
+     if (!isset($_SESSION["user_id"])) {
+        header("Location: login.php");
+        exit;
+    }
+
     $userid = $_SESSION["user_id"];
     // $username = $_SESSION["username"];
 
@@ -29,9 +35,9 @@
         }
 
         else{ 
-            $sql = $pdo->prepare("INSERT INTO tasks (user_id, title, description, status, 
-            due_date, due_time, category)VALUES (?, ?, ?, ?, ?, ?, ?)");
-            $sql->execute([$userid, $title, $description, "in_progress", $date, $time, $category]);
+            $sql = $pdo->prepare("INSERT INTO tasks (user_id, title, description, completed, 
+            due_date, due_time, category)VALUES (?, ?, ?, 0, ?, ?, ?)");
+            $sql->execute([$userid, $title, $description, $date, $time, $category]);
             
             header("Location: main.php");
             exit;
@@ -71,5 +77,6 @@
         <label for="submit">Submit</label>
         <input type="submit" name="submit" id="submit">
     </form>
+    <a href="main.php"><button>back</button></a>
 </body>
 </HTML>

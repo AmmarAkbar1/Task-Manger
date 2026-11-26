@@ -1,0 +1,13 @@
+Need to complete
+1. complete top banner
+2. complete add tasks page
+3. add a key for the category colours
+4. change tomorrow table to this week 
+
+Extra ideas
+4. merge the 3 long boards into 1 slider
+5. add an edit task button
+6. task counter per board
+7. category filter
+8. ability to "pin" tasks for higher priority
+9. ability to customize category colors

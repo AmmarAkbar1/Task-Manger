@@ -236,14 +236,19 @@ input:-webkit-autofill {
     padding: 0;
 }
 
-.title.overdue, .time.overdue{
+/* .title.overdue, .time.overdue{
     color: red;
+} */
+
+.task.overdue {
+    box-shadow: 2px 2px 20px rgba(204, 0, 0, 0.605), 
+                0 1px 5px rgba(115, 0, 0, 0.621);
 }
 
 .time{
     margin: 0.5em;
     font-size: 10px;
-    color: rgb(82, 66, 0);
+    /* color: rgb(82, 66, 0); */
 }
 
 .description{
@@ -256,4 +261,11 @@ hr {
     background-color: rgb(243, 208, 9);
     height: 1.5px;
     width: 100%;
+}
+
+.centered{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
