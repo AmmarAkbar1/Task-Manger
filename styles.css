@@ -134,9 +134,25 @@ input:-webkit-autofill {
     width: 40%;
 }
 
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .boardlabel{
+    display: flex;
+    align-items: left;
     font-size: 1.5em;
     margin-left: 1em;
+    margin-bottom: 0.5em;
+}
+
+.remaining{
+    display: flex;
+    align-items: right;
+    font-size: 1.5em;
+    margin-right: 1em;
     margin-bottom: 0.5em;
 }
 
@@ -204,9 +220,27 @@ input:-webkit-autofill {
     transform: rotate(-5deg);
 }
 
+.taskTopBar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 4px;
+}
+
 .actionGroup{
-    display: inline-block;
+    display: flex;
     white-space: nowrap;
+}
+
+.actionGroup.left{
+    align-items: left;
+    margin-left: 4px;
+}
+
+.actionGroup.right{
+    align-items: right;
+    margin-right: 4px;
 }
 
 .taskAction{
@@ -243,6 +277,10 @@ input:-webkit-autofill {
 .task.overdue {
     box-shadow: 2px 2px 20px rgba(204, 0, 0, 0.605), 
                 0 1px 5px rgba(115, 0, 0, 0.621);
+}
+
+.task.isUrgent {
+    box-shadow: 2px 2px 20px rgba(164, 0, 193, 0.8), 2px 4px 6px rgba(0, 0, 0, 0.2);
 }
 
 .time{
