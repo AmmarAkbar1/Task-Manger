@@ -7,6 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $username = trim($_POST["username"] ?? '');
     $email    = trim($_POST['email'] ?? '');
     $password = trim($_POST['password'] ?? '');
+    $hashed = password_hash($password, PASSWORD_DEFAULT);
 
     if (empty($username) || empty($email) || empty($password)) {
         $errorMessage = "Please fill in all fields.";
@@ -17,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             $sql = $pdo->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
-            $sql->execute([$username, $email, $password]);
+            $sql->execute([$username, $email, $hashed]);
 
             // Log the user in and redirect
             $_SESSION['user_id'] = $pdo->lastInsertId();

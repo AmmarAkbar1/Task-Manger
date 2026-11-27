@@ -20,19 +20,19 @@
         $pdo = new PDO($connString, $username, $password);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         
-        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date <= CURDATE() AND completed=0 ORDER BY due_date, due_time");
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date <= CURDATE() AND completed=0 ORDER BY urgent DESC, due_date, due_time");
         $sql->execute([$userid]);
         $todayTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND completed=0 AND due_date = CURDATE() + INTERVAL 1 DAY ORDER BY due_time");
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND completed=0 AND due_date > CURDATE() AND due_date <= CURDATE() + INTERVAL 7 DAY ORDER BY urgent DESC, due_date, due_time");
         $sql->execute([$userid]);
-        $tomorrowTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
+        $weekTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND completed=0 AND due_date > CURDATE() + INTERVAL 1 DAY ORDER BY due_time");
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND completed=0 AND due_date > CURDATE() + INTERVAL 7 DAY ORDER BY urgent DESC, due_date, due_time");
         $sql->execute([$userid]);
         $laterTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND completed=0 AND (due_date IS NULL OR due_date = '') ORDER BY due_time");
+        $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND completed=0 AND (due_date IS NULL OR due_date = '') ORDER BY urgent DESC");
         $sql->execute([$userid]);
         $wheneverTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
 
@@ -55,6 +55,7 @@
             case "logout": logOut(); break;
             case "complete_task": completeTask($pdo, $taskID); break;
             case "remove_task": removeTask($pdo, $taskID); break;
+            case "urgent_task": urgentTask($pdo, $taskID); break;
         }
 
         header("Location: main.php");
@@ -79,24 +80,40 @@
     
     <div class="urgent">
         <div class="dayboard">
-            <h1 class="boardlabel">Today</h1>
+            <div class="header">
+                <h1 class="boardlabel">Today</h1>
+                <h1 class="remaining">Tasks: <?php echo count($todayTasks)?></h1>
+            </div>
+            
             <?php displayTasks($todayTasks) ?>    
         </div>
 
         <div class="dayboard">
-            <h1 class="boardlabel">Tomorrow</h1>
-            <?php displayTasks($tomorrowTasks) ?>
+            <div class="header">
+                <h1 class="boardlabel">This Week</h1>
+                <h1 class="remaining">Tasks: <?php echo count($weekTasks)?></h1>
+            </div>
+
+            <?php displayTasks($weekTasks) ?>
         </div>
     </div>
     
     <div class="notUrgent">
         <div class="dayboard">
-            <h1 class="boardlabel">Later</h1>
+            <div class="header">
+                <h1 class="boardlabel">Later</h1>
+                <h1 class="remaining">Tasks: <?php echo count($laterTasks)?></h1>
+            </div>
+
             <?php displayTasks($laterTasks) ?>
         </div>
 
         <div class="dayboard">
-            <h1 class="boardlabel">No Date</h1>
+            <div class="header">
+                <h1 class="boardlabel">No Date</h1>
+                <h1 class="remaining">Tasks: <?php echo count($laterTasks)?></h1>
+            </div>
+
             <?php displayTasks($wheneverTasks) ?>
         </div>
 

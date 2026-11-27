@@ -2,12 +2,11 @@ Need to complete
 1. complete top banner
 2. complete add tasks page
 3. add a key for the category colours
-4. change tomorrow table to this week 
+4. make it so that a time cannot be inputted without a date (or don't no ones gonna notice)
+5. add a total tasks counter
 
 Extra ideas
 4. merge the 3 long boards into 1 slider
 5. add an edit task button
-6. task counter per board
 7. category filter
-8. ability to "pin" tasks for higher priority
-9. ability to customize category colors
+9. ability to customize category colors (probably not, too much work to make sure that all colour are still readable)

@@ -23,6 +23,11 @@
         $sql = $pdo->prepare("DELETE FROM tasks WHERE ID=?");
         $sql->execute([$taskID]);
     }
+
+    function urgentTask($pdo, $taskID) {
+        $sql = $pdo->prepare("UPDATE tasks SET urgent = NOT urgent where ID=?");
+        $sql->execute([$taskID]);
+    }
 ?>
 
 <?php function displayTasks($taskList) {
@@ -51,16 +56,25 @@
             $formatDate = date("j, M, Y", strtotime($task['due_date']));
             $formatTime = $hasTime ? date("H:i", strtotime($task['due_time'])) : "";
             $taskColour = $task["category"];
+            $urgent = $task["urgent"];
+
         ?>
-            <div class="task <?php echo $taskColour; echo $overdue ? " overdue": ""; ?>">
+            <div class="task <?php echo $taskColour; echo $overdue ? " overdue": ""; echo $urgent ? " isUrgent": "";?>">
                 <form method="post">
+                    <div class="taskTopBar">
+                        <span class="actionGroup left">
+                            <button type="submit" class="taskAction" name="action" value="edit_task">&#9998;</button>
+                            <button type="submit" class="taskAction" name="action" value="urgent_task">!</button>
+                        </span>
+                        <span class="actionGroup right">
+                            <button type="submit" class="taskAction" name="action" value="complete_task">&check;</button>
+                            <button type="submit" class="taskAction" name="action" value="remove_task">X</button>
+                            <input type="hidden" name="taskId" value=<?php echo $task["id"]?>>
+                        </span>
+                    </div>
+
                     <h1 class="title<?php echo $overdue ? " overdue": ""; ?>">
-                        <?php echo $task["title"];?>
-                    <span class="actionGroup">
-                        <button type="submit" class="taskAction" name="action" value="complete_task">&check;</button>
-                        <button type="submit" class="taskAction" name="action" value="remove_task">X</button></h1>
-                        <input type="hidden" name="taskId" value=<?php echo $task["id"]?>>
-                    </span>
+                        <?php echo $task["title"];?> </h1>
 
                     <p class="time<?php echo $overdue ? " overdue": ""; ?>">
                         <?php echo $hasDate ? $formatDate. " ". $formatTime : "";?></p>

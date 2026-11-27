@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 
     else{
         while ($user = $results->fetch()){
-            if ($email == $user["email"] && $password == $user["password"]){
+            if ($email == $user["email"] && password_verify($password, $user["password"])) {
                 echo "User match";
 
                 $_SESSION['user_id'] = $user['id'];
