@@ -1,12 +1,9 @@
 Need to complete
 1. complete top banner
 2. complete add tasks page
-3. add a key for the category colours
-4. make it so that a time cannot be inputted without a date (or don't no ones gonna notice)
-5. add a total tasks counter
+5. make edit task page pretty after main logic is built
+
 
 Extra ideas
-4. merge the 3 long boards into 1 slider
-5. add an edit task button
+4. change board placement
 7. category filter
-9. ability to customize category colors (probably not, too much work to make sure that all colour are still readable)
