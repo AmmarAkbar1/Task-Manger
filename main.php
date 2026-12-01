@@ -73,9 +73,7 @@
 <body>
     <div class="toolBanner">
         <p>tools</p>
-        <form method="POST">
-            <button type="submit" name="action" value="new_task">+</button>
-        </form>
+        <button onclick="document.getElementById('addTask').showModal()">+</button>
     </div>
     
     <div class="urgent">
@@ -98,7 +96,7 @@
         </div>
     </div>
     
-    <div class="notUrgent">
+    <div class="urgent">
         <div class="dayboard">
             <div class="header">
                 <h1 class="boardlabel">Later</h1>
@@ -111,7 +109,7 @@
         <div class="dayboard">
             <div class="header">
                 <h1 class="boardlabel">No Date</h1>
-                <h1 class="remaining">Tasks: <?php echo count($laterTasks)?></h1>
+                <h1 class="remaining">Tasks: <?php echo count($wheneverTasks)?></h1>
             </div>
 
             <?php displayTasks($wheneverTasks) ?>
@@ -126,8 +124,65 @@
     <form method="POST">
         <button type="submit" name="action" value="logout">Sign Out</button>
     </form>
+
+    <dialog id="addTask">
+        <h1>New Task</h1>
+        <form method="post">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title"> 
+
+            <label for="category">Category</label>
+            <select name="category" id="category" required>
+                <option value="" selected disabled hidden></option>
+                <option value="errands">Errands</option>
+                <option value="health">Health</option>
+                <option value="school">School</option>
+                <option value="social">Social</option>
+                <option value="work">Work</option>
+                <option value="other">Other</option> 
+            </select>
+
+            <label for="date">Deadline</label>
+            <input type="date" name="date" id="date">
+            <input type="time" name="time" id="time"> 
+
+            <label for="description">Description</label>
+            <textarea name="description" id="description" placeholder="Description"></textarea>
+
+            <label for="submit">Submit</label>
+            <input type="submit" name="submit" id="submit">
+        </form>
+        <a href="main.php"><button>back</button></a>
+    </dialog>
+
+    <dialog id="editTask">
+        <h1>Edit Task</h1>
+        <form method="post">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title"> 
+
+            <label for="category">Category</label>
+            <select name="category" id="category" required>
+                <option value="" selected disabled hidden></option>
+                <option value="errands">Errands</option>
+                <option value="health">Health</option>
+                <option value="school">School</option>
+                <option value="social">Social</option>
+                <option value="work">Work</option>
+                <option value="other">Other</option> 
+            </select>
+
+            <label for="date">Deadline</label>
+            <input type="date" name="date" id="date">
+            <input type="time" name="time" id="time"> 
+
+            <label for="description">Description</label>
+            <textarea name="description" id="description" placeholder="Description"></textarea>
+
+            <label for="submit">Submit</label>
+            <input type="submit" name="submit" id="submit">
+        </form>
+        <a href="main.php"><button>back</button></a>
+    </dialog>
 </body>
 </HTML>
-
-
-<!-- change the overdue from color of the title, to a glow around the task? -->

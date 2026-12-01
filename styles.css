@@ -275,12 +275,13 @@ input:-webkit-autofill {
 } */
 
 .task.overdue {
-    box-shadow: 2px 2px 20px rgba(204, 0, 0, 0.605), 
-                0 1px 5px rgba(115, 0, 0, 0.621);
+    box-shadow: 0 0 25px 6px rgba(204, 0, 0, 0.75), 
+            0 2px 8px rgba(115, 0, 0, 0.6);
 }
 
 .task.isUrgent {
-    box-shadow: 2px 2px 20px rgba(164, 0, 193, 0.8), 2px 4px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 25px 6px rgba(164, 0, 193, 0.85), 
+                2px 4px 6px rgba(0, 0, 0, 0.2);
 }
 
 .time{
