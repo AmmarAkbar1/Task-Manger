@@ -9,15 +9,16 @@
 
     $userid = $_SESSION["user_id"];
     $username = $_SESSION["username"];
+    $taskToEdit = null;
 
     try{
         $connString = "mysql:host=localhost;dbname=task_manager";
-        $username = "root";
+        $dbUsername = "root";
         $password = "";
         $errorMessage = "";
         // $port = "3306";
 
-        $pdo = new PDO($connString, $username, $password);
+        $pdo = new PDO($connString, $dbUsername, $password);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         
         $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND due_date <= CURDATE() AND completed=0 ORDER BY urgent DESC, due_date, due_time");
@@ -44,22 +45,26 @@
         die("". $e->getMessage());
     }
 
-
-
     if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $action = $_POST["action"] ?? "";
         $taskID = $_POST["taskId"] ?? 0;
 
         switch ($action){
-            case "new_task": addTask(); break;
+            case "new_task": addTask($pdo, $taskID, $_POST, $userid); break;
             case "logout": logOut(); break;
-            case "complete_task": completeTask($pdo, $taskID); break;
-            case "remove_task": removeTask($pdo, $taskID); break;
-            case "urgent_task": urgentTask($pdo, $taskID); break;
+            case "complete_task": completeTask($pdo, $taskID, $userid); break;
+            case "remove_task": removeTask($pdo, $taskID, $userid); break;
+            case "urgent_task": urgentTask($pdo, $taskID, $userid); break;
+            case "edit_task": $sql = $pdo->prepare("SELECT * FROM tasks WHERE id = ? AND user_id = ?");
+                              $sql->execute([$taskID, $userid]);
+                              $taskToEdit = $sql->fetch(PDO::FETCH_ASSOC);
+                              break;
+            case "submit_edit": addTask($pdo, $taskID, $_POST, $userid); break;
         }
-
-        header("Location: main.php");
-        exit;
+        if ($action !== "edit_task") {
+            header("Location: main.php");
+            exit;
+        }
     }
 ?>
 
@@ -129,7 +134,7 @@
         <h1>New Task</h1>
         <form method="post">
             <label for="title">Title</label>
-            <input type="text" name="title" id="title"> 
+            <input type="text" name="title" id="title" required> 
 
             <label for="category">Category</label>
             <select name="category" id="category" required>
@@ -150,39 +155,46 @@
             <textarea name="description" id="description" placeholder="Description"></textarea>
 
             <label for="submit">Submit</label>
-            <input type="submit" name="submit" id="submit">
+            <button type="submit" name="action" value="new_task" id="submit">Submit</button>
         </form>
-        <a href="main.php"><button>back</button></a>
+        <button onclick="document.getElementById('addTask').close()">back</button>
     </dialog>
 
-    <dialog id="editTask">
+     <dialog id="editTask">
         <h1>Edit Task</h1>
         <form method="post">
             <label for="title">Title</label>
-            <input type="text" name="title" id="title"> 
+            <input type="text" name="title" id="title" value="<?php echo $taskToEdit['title'] ?? '';?>"> 
 
             <label for="category">Category</label>
             <select name="category" id="category" required>
                 <option value="" selected disabled hidden></option>
-                <option value="errands">Errands</option>
-                <option value="health">Health</option>
-                <option value="school">School</option>
-                <option value="social">Social</option>
-                <option value="work">Work</option>
-                <option value="other">Other</option> 
+                <option value="errands" <?php echo ($taskToEdit['category'] ?? '') === 'errands' ? 'selected' : ''; ?>>Errands</option>
+                <option value="health" <?php echo ($taskToEdit['category'] ?? '') === 'health' ? 'selected' : ''; ?>>Health</option>
+                <option value="school" <?php echo ($taskToEdit['category'] ?? '') === 'school' ? 'selected' : ''; ?>>School</option>
+                <option value="social" <?php echo ($taskToEdit['category'] ?? '') === 'social' ? 'selected' : ''; ?>>Social</option>
+                <option value="work" <?php echo ($taskToEdit['category'] ?? '') === 'work' ? 'selected' : ''; ?>>Work</option>
+                <option value="other" <?php echo ($taskToEdit['category'] ?? '') === 'other' ? 'selected' : ''; ?>>Other</option> 
             </select>
 
             <label for="date">Deadline</label>
-            <input type="date" name="date" id="date">
-            <input type="time" name="time" id="time"> 
+            <input type="date" name="date" id="date" value="<?php echo $taskToEdit['due_date'] ?? ''; ?>">
+            <input type="time" name="time" id="time" value="<?php echo $taskToEdit['due_time'] ?? ''; ?>">
 
             <label for="description">Description</label>
-            <textarea name="description" id="description" placeholder="Description"></textarea>
+            <textarea name="description" id="description" placeholder="Description"><?php echo $taskToEdit['description'] ?? ''; ?></textarea>
 
             <label for="submit">Submit</label>
-            <input type="submit" name="submit" id="submit">
+            <button type="submit" name="action" value="submit_edit" id="submit">Submit</button>
+            <input type="hidden" name="taskId" value="<?php echo $taskToEdit['id'] ?? '';?>"> 
         </form>
-        <a href="main.php"><button>back</button></a>
+        <button onclick="document.getElementById('editTask').close()">Cancel</button>
     </dialog>
+
+    <?php if (isset($taskToEdit)): ?>
+        <script>
+        document.getElementById("editTask").showModal();
+        </script>
+    <?php endif; ?>
 </body>
 </HTML>

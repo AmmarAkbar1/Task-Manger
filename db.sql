@@ -1,6 +1,6 @@
--- Make a database named exactly "task-manager"
+-- Make a database named exactly "task_manager"
 
--- go into the sql section of task-manager and copy this is to create the users table:
+-- go into the sql section of task_manager and copy this is to create the users table:
 CREATE TABLE users (
     id INT(11) NOT NULL AUTO_INCREMENT,
     username VARCHAR(50) NOT NULL,

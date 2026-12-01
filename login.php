@@ -5,7 +5,6 @@ try{
     $username = "root";
     $password = "";
     $errorMessage = "";
-    // $port = "3306";
 
     $pdo = new PDO($connString, $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -20,7 +19,7 @@ catch(PDOException $e){
 }
 if ($_SERVER["REQUEST_METHOD"] === "POST"){
     $email = trim($_POST['email']);
-    $password = $_POST['password'];
+    $password = trim($_POST['password']);
 
     if (empty($email) || empty($password)) {
         $errorMessage = "Please fill in both fields.";
