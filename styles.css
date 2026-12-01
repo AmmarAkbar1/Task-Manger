@@ -444,3 +444,101 @@ dialog button:active {
     transform: translate(1px, 1px);
     box-shadow: 2px 1px 1px 1px #333333;
 }
+
+.categoryBar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background-color: #ffe263;
+    border-bottom: 4px solid rgb(95, 50, 2);
+}
+
+.legendTitle {
+    font-weight: bold;
+    font-size: 0.9em;
+    color: rgb(43, 22, 0);
+    margin-right: 4px;
+}
+
+.filterPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    padding: 6px 14px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background-color: #ffeb92;
+    color: rgb(43, 22, 0);
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.filterPill:hover {
+    transform: translateY(-1px);
+}
+
+.filterPill input[type="checkbox"] {
+    accent-color: rgb(43, 22, 0);
+    cursor: pointer;
+    margin: 0;
+}
+
+.filterPill:has(input:checked) {
+    border-color: rgb(43, 22, 0);
+    box-shadow: 0 0 0 2px #ffeb92, 2px 3px 5px rgba(0, 0, 0, 0.4);
+}
+
+.filterPill.errands {
+    background-color: #a7d8ff;
+    color: #002d54;
+}
+
+.filterPill.health {
+    background-color: #bbf7d0;
+    color: #064e3b;
+}
+
+.filterPill.school {
+    background-color: #ffd1a9;
+    color: #4d2300;
+}
+
+.filterPill.social {
+    background-color: #ffb3ba;
+    color: #4a0e17;
+}
+
+.filterPill.work {
+    background-color: #e1cfff;
+    color: #2f1066;
+}
+
+.filterPill.other {
+    background-color: #fff785;
+    color: #3b2d00;
+}
+
+.clearFilterBtn {
+    font-family: inherit;
+    font-size: 0.85em;
+    font-weight: bold;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 20px;
+    background-color: rgb(171, 103, 32);
+    color: #ffeb92;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.clearFilterBtn:hover {
+    background-color: rgb(95, 50, 2);
+}
