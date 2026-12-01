@@ -76,23 +76,52 @@ input:-webkit-autofill {
     font-size: 1.5em;
 }
 
-.toolBanner{
+.toolBanner {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
 
     position: sticky;
     top: 0;
     z-index: 1000;
 
-    background-color: #ffe263;
+    background-color: rgb(171, 103, 32);
+    color: rgb(43, 22, 0);
+    border-bottom: 6px solid rgb(95, 50, 2);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
     margin: 0;
-    padding: 1em;
+    padding: 0.75em 2em;
 }
 
-.toolBanner p{
+.toolBanner .welcomeUser {
     margin: 0;
+    font-size: 1.25em;
+    font-weight: bold;
+    color: #ffeb92;
+    text-shadow: 1px 1px 2px rgb(43, 22, 0);
+}
+
+.toolBanner .addBtn {
+    background-color: #ffe263;
+    color: rgb(43, 22, 0);
+    font-family: inherit;
+    font-size: 0.95em;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: 3px 2px 2px 1px #333333;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.toolBanner .addBtn:hover {
+    background-color: #fff3b0;
+}
+
+.toolBanner .addBtn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 1px 1px 1px #333333;
 }
 
 .urgent{
@@ -315,7 +344,7 @@ dialog {
     border: 10px solid rgb(95, 50, 2);
     border-radius: 4px;
     box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.6);
-    padding: 1.5em, 2em;
+    padding: 1.5em 2em;
     width: 90%;
     max-width: 400px;
 }
@@ -378,8 +407,8 @@ dialog form textarea {
     resize: vertical;
 }
 
-dialog form input[type="submit"],
-dialog > a > button {
+/* Submit & Back/Cancel Buttons */
+dialog button {
     margin-top: 1em;
     padding: 8px 15px;
     width: 100%;
@@ -395,23 +424,16 @@ dialog > a > button {
     transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-dialog > a {
-    display: block;
-    text-decoration: none;
-}
-
-dialog > a > button {
+dialog > button {
     margin-top: 0.6em;
     background-color: #ffeb92;
 }
 
-dialog form input[type="submit"]:hover,
-dialog > a > button:hover {
+dialog button:hover {
     background-color: #fff3b0;
 }
 
-dialog form input[type="submit"]:active,
-dialog > a > button:active {
+dialog button:active {
     transform: translate(1px, 1px);
     box-shadow: 2px 1px 1px 1px #333333;
 }

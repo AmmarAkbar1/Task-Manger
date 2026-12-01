@@ -8,7 +8,7 @@
     }
 
     $userid = $_SESSION["user_id"];
-    $username = $_SESSION["username"];
+    $loggedInUser = $_SESSION["username"];
     $taskToEdit = null;
 
     try{
@@ -77,8 +77,8 @@
 
 <body>
     <div class="toolBanner">
-        <p>tools</p>
-        <button onclick="document.getElementById('addTask').showModal()">+</button>
+        <p class="welcomeUser">Hello, <?php echo htmlspecialchars($loggedInUser); ?></p>
+        <button class="addBtn" onclick="document.getElementById('addTask').showModal()">+ New Task</button>
     </div>
     
     <div class="urgent">
