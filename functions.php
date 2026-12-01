@@ -1,12 +1,29 @@
 <?php
     date_default_timezone_set('America/Toronto');
-    function addTask() {
-        header("Location: addTask.php");
-        exit;
+    function addTask($pdo, $taskId, $data, $userid) {
+        $title = trim($data['title'] ?? '');
+        $category = $data['category'] ?? '';
+        $date = !empty($data['date']) ? $data['date'] : null;
+        $time = !empty($data['time']) ? $data['time'] : null;
+        $description = trim($data['description'] ?? '');
+
+        if (!empty($title) && !empty($category)) {
+
+            if (!empty($taskId)) {
+                // Update existing task
+                $sql = $pdo->prepare("UPDATE tasks SET title=?, description=?, due_date=?, due_time=?, category=? WHERE id=? AND user_id=?");
+                $sql->execute([$title, $description, $date, $time, $category, $taskId, $userid]);
+            } 
+            else {
+                // Insert new task
+                $sql = $pdo->prepare("INSERT INTO tasks (user_id, title, description, completed, due_date, due_time, category) VALUES (?, ?, ?, 0, ?, ?, ?)");
+                $sql->execute([$userid, $title, $description, $date, $time, $category]);
+            }
+        }
+        
     }
 
     function logOut(){
-        session_start();
         session_unset();
         session_destroy();
 
@@ -14,20 +31,22 @@
         exit;
     }
 
-    function completeTask($pdo, $taskID) {
-        $sql = $pdo->prepare("UPDATE tasks SET completed = NOT completed WHERE ID=?");
-        $sql->execute([$taskID]);
+    function completeTask($pdo, $taskID, $userid) {
+        $sql = $pdo->prepare("UPDATE tasks SET completed = NOT completed WHERE ID=? AND user_id=?");
+        $sql->execute([$taskID, $userid]);
     }
 
-    function removeTask($pdo, $taskID) {
-        $sql = $pdo->prepare("DELETE FROM tasks WHERE ID=?");
-        $sql->execute([$taskID]);
+    function removeTask($pdo, $taskID, $userid) {
+        $sql = $pdo->prepare("DELETE FROM tasks WHERE ID=? AND user_id=?");
+        $sql->execute([$taskID, $userid]);
     }
 
-    function urgentTask($pdo, $taskID) {
-        $sql = $pdo->prepare("UPDATE tasks SET urgent = NOT urgent where ID=?");
-        $sql->execute([$taskID]);
+    function urgentTask($pdo, $taskID, $userid) {
+        $sql = $pdo->prepare("UPDATE tasks SET urgent = NOT urgent where ID=? AND user_id=?");
+        $sql->execute([$taskID, $userid]);
     }
+
+
 ?>
 
 <?php function displayTasks($taskList) {

@@ -7,11 +7,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $username = trim($_POST["username"] ?? '');
     $email    = trim($_POST['email'] ?? '');
     $password = trim($_POST['password'] ?? '');
-    $hashed = password_hash($password, PASSWORD_DEFAULT);
+    
 
     if (empty($username) || empty($email) || empty($password)) {
         $errorMessage = "Please fill in all fields.";
     } else {
+        $hashed = password_hash($password, PASSWORD_DEFAULT);
         try {
             $connString = "mysql:host=localhost;dbname=task_manager";
             $pdo = new PDO($connString, "root", "");
