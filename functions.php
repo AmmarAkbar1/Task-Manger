@@ -115,13 +115,19 @@
         ?>
             <div class="task <?php echo $taskColour;?>">
                 <form method="post">
+                    <div class="taskTopBar">
+                        <span class="actionGroup left"></span>
+                        <span class="actionGroup right">
+                            <button type="submit" class="taskAction" name="action" value="complete_task">&#8617;</button>
+                            <button type="submit" class="taskAction" name="action" value="remove_task">X</button>
+                            <input type="hidden" name="taskId" value="<?php echo $task["id"]; ?>">
+                            <input type="hidden" name="fromCompleted" value="1">
+                        </span>
+                    </div>
+
                     <h1 class="title">
                         <?php echo $task["title"];?>
-                    <span class="actionGroup">
-                        <button type="submit" class="taskAction" name="action" value="complete_task">&#8617;</button>
-                        <button type="submit" class="taskAction" name="action" value="remove_task">X</button></h1>
-                        <input type="hidden" name="taskId" value=<?php echo $task["id"]?>>
-                    </span>
+                    </h1>
 
                     <p class="time">
                         <?php echo $hasDate ? $formatDate. " ". $formatTime : "";?></p>

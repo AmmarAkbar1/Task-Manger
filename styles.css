@@ -288,6 +288,7 @@ input:-webkit-autofill {
 
 .title{
     font-size: 14px;
+    text-align: left;
     margin: 0;
     margin-top: 0.5em;
     margin-left: 0.5em;
@@ -346,14 +347,11 @@ dialog {
 }
 
 dialog#completed{
-    background-color: rgb(171, 103, 32);
-    color: rgb(43, 22, 0);
-    border: 10px solid rgb(95, 50, 2);
-    border-radius: 4px;
-    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.6);
-    padding: 1.5em, 2em;
     width: 90%;
-    /* max-width: 400px; */
+    max-width: 1000px;
+    min-height: 60vh;
+    max-height: 85vh;
+    overflow-y: auto;
 }
 
 dialog::backdrop {
@@ -414,7 +412,7 @@ dialog form textarea {
     resize: vertical;
 }
 
-dialog form button[type="submit"],
+dialog form button[type="submit"]:not(.taskAction),
 dialog > button {
     margin-top: 1em;
     padding: 8px 15px;
@@ -436,11 +434,11 @@ dialog > button {
     background-color: #ffeb92;
 }
 
-dialog button:hover {
+dialog button:not(.taskAction):hover {
     background-color: #fff3b0;
 }
 
-dialog button:active {
+dialog button:not(.taskAction):active {
     transform: translate(1px, 1px);
     box-shadow: 2px 1px 1px 1px #333333;
 }
