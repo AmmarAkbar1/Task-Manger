@@ -18,7 +18,7 @@ body{
 
     color: rgb(43, 22, 0); 
 
-    border: 10px, solid;
+    border: 10px solid;
     border-radius: 4px; 
     background-color: rgb(171, 103, 32);
     border-color: rgb(95, 50, 2);
@@ -151,7 +151,7 @@ input:-webkit-autofill {
 
     color: rgb(43, 22, 0); 
 
-    border: 10px, solid;
+    border: 10px solid;
     border-radius: 4px; 
     background-color: rgb(171, 103, 32);
     border-color: rgb(95, 50, 2);
@@ -171,7 +171,6 @@ input:-webkit-autofill {
 
 .boardlabel{
     display: flex;
-    align-items: left;
     font-size: 1.5em;
     margin-left: 1em;
     margin-bottom: 0.5em;
@@ -179,7 +178,6 @@ input:-webkit-autofill {
 
 .remaining{
     display: flex;
-    align-items: right;
     font-size: 1.5em;
     margin-right: 1em;
     margin-bottom: 0.5em;
@@ -263,12 +261,10 @@ input:-webkit-autofill {
 }
 
 .actionGroup.left{
-    align-items: left;
     margin-left: 4px;
 }
 
 .actionGroup.right{
-    align-items: right;
     margin-right: 4px;
 }
 
@@ -349,6 +345,17 @@ dialog {
     max-width: 400px;
 }
 
+dialog#completed{
+    background-color: rgb(171, 103, 32);
+    color: rgb(43, 22, 0);
+    border: 10px solid rgb(95, 50, 2);
+    border-radius: 4px;
+    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.6);
+    padding: 1.5em, 2em;
+    width: 90%;
+    /* max-width: 400px; */
+}
+
 dialog::backdrop {
     background-color: rgba(43, 22, 0, 0.65);
     backdrop-filter: blur(2px);
@@ -407,8 +414,8 @@ dialog form textarea {
     resize: vertical;
 }
 
-/* Submit & Back/Cancel Buttons */
-dialog button {
+dialog form button[type="submit"],
+dialog > button {
     margin-top: 1em;
     padding: 8px 15px;
     width: 100%;
