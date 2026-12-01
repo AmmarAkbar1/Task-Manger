@@ -119,11 +119,6 @@
 
             <?php displayTasks($wheneverTasks) ?>
         </div>
-
-        <div class="dayboard">
-            <h1 class="boardlabel">Completed</h1>
-            <?php completedTasks($completedTasks) ?>
-        </div>
     </div>
 
     <form method="POST">
@@ -191,10 +186,20 @@
         <button onclick="document.getElementById('editTask').close()">Cancel</button>
     </dialog>
 
+    <dialog id="completed">
+        <div class="dayboard">
+            <h1 class="boardlabel">Completed</h1>
+            <?php completedTasks($completedTasks) ?>
+            <button onclick="document.getElementById('completed').close()">back</button>
+        </div>
+    </dialog>
+
     <?php if (isset($taskToEdit)): ?>
         <script>
         document.getElementById("editTask").showModal();
         </script>
     <?php endif; ?>
+
+    <button onclick="document.getElementById('completed').showModal()">Completed Tasks</button>
 </body>
 </HTML>

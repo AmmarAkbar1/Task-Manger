@@ -304,3 +304,121 @@ hr {
     justify-content: center;
     align-items: center;
 }
+
+dialog {
+    background-color: rgb(171, 103, 32);
+    color: rgb(43, 22, 0);
+    border: 10px solid rgb(95, 50, 2);
+    border-radius: 4px;
+    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.6);
+    padding: 1.5em, 2em;
+    width: 90%;
+    max-width: 400px;
+}
+
+dialog#completed{
+    background-color: rgb(171, 103, 32);
+    color: rgb(43, 22, 0);
+    border: 10px solid rgb(95, 50, 2);
+    border-radius: 4px;
+    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.6);
+    padding: 1.5em, 2em;
+    width: 90%;
+    /* max-width: 400px; */
+}
+
+dialog::backdrop {
+    background-color: rgba(43, 22, 0, 0.65);
+    backdrop-filter: blur(2px);
+}
+
+dialog h1 {
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 0.75em;
+    text-align: center;
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+}
+
+dialog form label {
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: 0.6em;
+    margin-bottom: 0.25em;
+}
+
+dialog form label[for="submit"] {
+    display: none;
+}
+
+dialog form input[type="text"],
+dialog form input[type="date"],
+dialog form input[type="time"],
+dialog form select,
+dialog form textarea {
+    background-color: #ffe263;
+    color: rgb(43, 22, 0);
+    border: 0;
+    border-radius: 3px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 0.95em;
+    box-shadow: 3px 2px 2px 1px #333333;
+}
+
+dialog form input:focus,
+dialog form select:focus,
+dialog form textarea:focus {
+    outline: 2px solid rgb(95, 50, 2);
+}
+
+dialog form input[type="time"] {
+    margin-top: 0.5em;
+}
+
+dialog form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+dialog form button[type="submit"],
+dialog > button {
+    margin-top: 1em;
+    padding: 8px 15px;
+    width: 100%;
+    background-color: #ffe263;
+    color: rgb(43, 22, 0);
+    font-family: inherit;
+    font-size: 0.95em;
+    font-weight: bold;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: 3px 2px 2px 1px #333333;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+dialog > a {
+    display: block;
+    text-decoration: none;
+}
+
+dialog > a > button {
+    margin-top: 0.6em;
+    background-color: #ffeb92;
+}
+
+dialog form input[type="submit"]:hover,
+dialog > a > button:hover {
+    background-color: #fff3b0;
+}
+
+dialog form input[type="submit"]:active,
+dialog > a > button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 1px 1px 1px #333333;
+}
