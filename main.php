@@ -81,6 +81,29 @@
         <p class="welcomeUser">Hello, <?php echo htmlspecialchars($loggedInUser); ?></p>
         <button class="addBtn" onclick="document.getElementById('addTask').showModal()">+ New Task</button>
     </div>
+
+    <div class="categoryBar">
+        <span class="legendTitle">Filter Categories:</span>
+        <label class="filterPill errands">
+            <input type="checkbox" value="errands" onchange="filterTasks()"> Errands
+        </label>
+        <label class="filterPill health">
+            <input type="checkbox" value="health" onchange="filterTasks()"> Health
+        </label>
+        <label class="filterPill school">
+            <input type="checkbox" value="school" onchange="filterTasks()"> School
+        </label>
+        <label class="filterPill social">
+            <input type="checkbox" value="social" onchange="filterTasks()"> Social
+        </label>
+        <label class="filterPill work">
+            <input type="checkbox" value="work" onchange="filterTasks()"> Work
+        </label>
+        <label class="filterPill other">
+            <input type="checkbox" value="other" onchange="filterTasks()"> Other
+        </label>
+        <button type="button" class="clearFilterBtn" onclick="clearFilters()">Show All</button>
+    </div>
     
     <div class="urgent">
         <div class="dayboard">
