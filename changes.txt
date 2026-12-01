@@ -4,3 +4,6 @@ Nov 27:
 - changed the task action top bar
 - implemented the urgent column in sql and added the urgent glow
 - added task counter for each board
+
+Nov 30:
+- 

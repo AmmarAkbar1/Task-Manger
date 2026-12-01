@@ -62,7 +62,8 @@
             case "submit_edit": addTask($pdo, $taskID, $_POST, $userid); break;
         }
         if ($action !== "edit_task") {
-            header("Location: main.php");
+            $redirect = !empty($_POST["fromCompleted"]) ? "main.php?completed=1" : "main.php";
+            header("Location: " . $redirect);
             exit;
         }
     }
@@ -187,11 +188,12 @@
     </dialog>
 
     <dialog id="completed">
-        <div class="dayboard">
-            <h1 class="boardlabel">Completed</h1>
-            <?php completedTasks($completedTasks) ?>
-            <button onclick="document.getElementById('completed').close()">back</button>
-        </div>
+        <div class="header">
+                <h1 class="boardlabel">Completed</h1>
+                <h1 class="remaining">Tasks: <?php echo count($completedTasks)?></h1>
+            </div>
+        <?php completedTasks($completedTasks) ?>
+        <button onclick="document.getElementById('completed').close()">back</button>
     </dialog>
 
     <?php if (isset($taskToEdit)): ?>
@@ -201,5 +203,27 @@
     <?php endif; ?>
 
     <button onclick="document.getElementById('completed').showModal()">Completed Tasks</button>
+
+    <?php if (isset($_GET["completed"])): ?>
+        <script>
+        const completedDialog = document.getElementById("completed");
+        completedDialog.showModal();
+        completedDialog.addEventListener("close", () => {
+            history.replaceState(null, "", "main.php");
+        });
+        </script>
+    <?php endif; ?>
+
+    <script>
+    window.addEventListener("beforeunload", () => {
+        sessionStorage.setItem("scrollY", window.scrollY);
+    });
+    window.addEventListener("load", () => {
+        const savedScroll = sessionStorage.getItem("scrollY");
+        if (savedScroll !== null) {
+            window.scrollTo(0, parseInt(savedScroll, 10));
+        }
+    });
+    </script>
 </body>
 </HTML>
