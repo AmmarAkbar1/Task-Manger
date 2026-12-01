@@ -18,7 +18,7 @@ body{
 
     color: rgb(43, 22, 0); 
 
-    border: 10px, solid;
+    border: 10px solid;
     border-radius: 4px; 
     background-color: rgb(171, 103, 32);
     border-color: rgb(95, 50, 2);
@@ -122,7 +122,7 @@ input:-webkit-autofill {
 
     color: rgb(43, 22, 0); 
 
-    border: 10px, solid;
+    border: 10px solid;
     border-radius: 4px; 
     background-color: rgb(171, 103, 32);
     border-color: rgb(95, 50, 2);
@@ -142,7 +142,6 @@ input:-webkit-autofill {
 
 .boardlabel{
     display: flex;
-    align-items: left;
     font-size: 1.5em;
     margin-left: 1em;
     margin-bottom: 0.5em;
@@ -150,7 +149,6 @@ input:-webkit-autofill {
 
 .remaining{
     display: flex;
-    align-items: right;
     font-size: 1.5em;
     margin-right: 1em;
     margin-bottom: 0.5em;
@@ -234,12 +232,10 @@ input:-webkit-autofill {
 }
 
 .actionGroup.left{
-    align-items: left;
     margin-left: 4px;
 }
 
 .actionGroup.right{
-    align-items: right;
     margin-right: 4px;
 }
 
