@@ -1,9 +1,0 @@
-Need to complete
-1. complete top banner
-2. complete add tasks page
-5. make edit task page pretty after main logic is built
-
-
-Extra ideas
-4. change board placement
-7. category filter
