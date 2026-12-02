@@ -10,6 +10,7 @@
     $userid = $_SESSION["user_id"];
     $loggedInUser = $_SESSION["username"];
     $taskToEdit = null;
+    $filters = $_GET["categories"] ?? [];
 
     try{
         $connString = "mysql:host=localhost;dbname=task_manager";
@@ -40,6 +41,12 @@
         $sql = $pdo->prepare("SELECT * FROM tasks WHERE user_id = ? AND completed=1 ORDER BY due_date DESC, due_time DESC");
         $sql->execute([$userid]);
         $completedTasks = $sql->fetchAll(PDO::FETCH_ASSOC);
+
+        $todayTasks = filterTaskList($todayTasks, $filters);
+        $weekTasks = filterTaskList($weekTasks, $filters);
+        $laterTasks = filterTaskList($laterTasks, $filters);
+        $wheneverTasks = filterTaskList($wheneverTasks, $filters);
+        $completedTasks = filterTaskList($completedTasks, $filters);
     }
     catch(PDOException $e){
         die("". $e->getMessage());
@@ -62,7 +69,16 @@
             case "submit_edit": addTask($pdo, $taskID, $_POST, $userid); break;
         }
         if ($action !== "edit_task") {
-            $redirect = !empty($_POST["fromCompleted"]) ? "main.php?completed=1" : "main.php";
+            $queryParams = [];
+
+            if (!empty($_POST["fromCompleted"])) {
+                $queryParams["completed"] = 1;
+            }
+            if (!empty($filters)) {
+                $queryParams["categories"] = $filters;
+            }
+
+            $redirect = "main.php" . (!empty($queryParams) ? "?" . http_build_query($queryParams) : "");
             header("Location: " . $redirect);
             exit;
         }
@@ -79,30 +95,45 @@
 <body>
     <div class="toolBanner">
         <p class="welcomeUser">Hello, <?php echo htmlspecialchars($loggedInUser); ?></p>
-        <button class="addBtn" onclick="document.getElementById('addTask').showModal()">+ New Task</button>
+        <div class="bannerActions">
+            <button class="addBtn" onclick="document.getElementById('addTask').showModal()">+ New Task</button>
+            <button class="addBtn" onclick="document.getElementById('completed').showModal()">Completed Tasks</button>
+            <form method="post">
+                <button class="addBtn" type="submit" name="action" value="logout">Sign Out</button>
+            </form>
+        </div>
+
     </div>
 
     <div class="categoryBar">
         <span class="legendTitle">Filter Categories:</span>
-        <label class="filterPill errands">
-            <input type="checkbox" value="errands" onchange="filterTasks()"> Errands
-        </label>
-        <label class="filterPill health">
-            <input type="checkbox" value="health" onchange="filterTasks()"> Health
-        </label>
-        <label class="filterPill school">
-            <input type="checkbox" value="school" onchange="filterTasks()"> School
-        </label>
-        <label class="filterPill social">
-            <input type="checkbox" value="social" onchange="filterTasks()"> Social
-        </label>
-        <label class="filterPill work">
-            <input type="checkbox" value="work" onchange="filterTasks()"> Work
-        </label>
-        <label class="filterPill other">
-            <input type="checkbox" value="other" onchange="filterTasks()"> Other
-        </label>
-        <button type="button" class="clearFilterBtn" onclick="clearFilters()">Show All</button>
+        <form method="get">
+            <label class="filterPill errands">
+                <input type="checkbox" name="categories[]" value="errands" onchange="this.form.submit()"
+                <?php echo in_array('errands', $filters ?? []) ? 'checked' : ''; ?>> Errands
+            </label>
+            <label class="filterPill health">
+                <input type="checkbox" name="categories[]" value="health" onchange="this.form.submit()"
+                <?php echo in_array('health', $filters ?? []) ? 'checked' : ''; ?>> Health
+            </label>
+            <label class="filterPill school">
+                <input type="checkbox" name="categories[]" value="school" onchange="this.form.submit()"
+                <?php echo in_array('school', $filters ?? []) ? 'checked' : ''; ?>> School
+            </label>
+            <label class="filterPill social">
+                <input type="checkbox" name="categories[]" value="social" onchange="this.form.submit()"
+                <?php echo in_array('social', $filters ?? []) ? 'checked' : ''; ?>> Social
+            </label>
+            <label class="filterPill work">
+                <input type="checkbox" name="categories[]" value="work" onchange="this.form.submit()"
+                <?php echo in_array('work', $filters ?? []) ? 'checked' : ''; ?>> Work
+            </label>
+            <label class="filterPill other">
+                <input type="checkbox" name="categories[]" value="other" onchange="this.form.submit()"
+                <?php echo in_array('other', $filters ?? []) ? 'checked' : ''; ?>> Other
+            </label>
+            <button type="button" class="clearFilterBtn" onclick="window.location.href='main.php'">Clear</button>
+        </form>
     </div>
     
     <div class="urgent">
@@ -145,10 +176,6 @@
         </div>
     </div>
 
-    <form method="POST">
-        <button type="submit" name="action" value="logout">Sign Out</button>
-    </form>
-
     <dialog id="addTask">
         <h1>New Task</h1>
         <form method="post">
@@ -183,7 +210,7 @@
         <h1>Edit Task</h1>
         <form method="post">
             <label for="title">Title</label>
-            <input type="text" name="title" id="title" value="<?php echo $taskToEdit['title'] ?? '';?>"> 
+            <input type="text" name="title" id="title" value="<?php echo $taskToEdit['title'] ?? '';?>" required> 
 
             <label for="category">Category</label>
             <select name="category" id="category" required>
@@ -225,14 +252,14 @@
         </script>
     <?php endif; ?>
 
-    <button onclick="document.getElementById('completed').showModal()">Completed Tasks</button>
-
     <?php if (isset($_GET["completed"])): ?>
         <script>
         const completedDialog = document.getElementById("completed");
         completedDialog.showModal();
         completedDialog.addEventListener("close", () => {
-            history.replaceState(null, "", "main.php");
+            const url = new URL(window.location);
+            url.searchParams.delete("completed");
+            history.replaceState(null, "", url);
         });
         </script>
     <?php endif; ?>

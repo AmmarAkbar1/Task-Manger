@@ -46,7 +46,12 @@
         $sql->execute([$taskID, $userid]);
     }
 
-
+    function filterTaskList(array $tasks, array $filters): array {
+        if (empty($filters)) {
+            return $tasks;
+        }
+        return array_filter($tasks, fn($task) => in_array($task["category"], $filters));
+    }
 ?>
 
 <?php function displayTasks($taskList) {
@@ -61,8 +66,6 @@
             boardTasks($taskList);
         } 
     ?>
-
-
 <?php } ?>
 
 <?php function boardTasks($taskList){ ?>
@@ -76,7 +79,6 @@
             $formatTime = $hasTime ? date("H:i", strtotime($task['due_time'])) : "";
             $taskColour = $task["category"];
             $urgent = $task["urgent"];
-
         ?>
             <div class="task <?php echo $taskColour; echo $overdue ? " overdue": ""; echo $urgent ? " isUrgent": "";?>">
                 <form method="post">
@@ -88,7 +90,7 @@
                         <span class="actionGroup right">
                             <button type="submit" class="taskAction" name="action" value="complete_task">&check;</button>
                             <button type="submit" class="taskAction" name="action" value="remove_task">X</button>
-                            <input type="hidden" name="taskId" value=<?php echo $task["id"]?>>
+                            <input type="hidden" name="taskId" value="<?php echo $task["id"]?>">
                         </span>
                     </div>
 

@@ -8,10 +8,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email    = trim($_POST['email'] ?? '');
     $password = trim($_POST['password'] ?? '');
     
-
-    if (empty($username) || empty($email) || empty($password)) {
+    if (empty($username) || empty($email) || empty($password)){
         $errorMessage = "Please fill in all fields.";
-    } else {
+    }
+    else{
         $hashed = password_hash($password, PASSWORD_DEFAULT);
         try {
             $connString = "mysql:host=localhost;dbname=task_manager";
@@ -21,11 +21,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $sql = $pdo->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
             $sql->execute([$username, $email, $hashed]);
 
-            // Log the user in and redirect
-            $_SESSION['user_id'] = $pdo->lastInsertId();
-            $_SESSION['username'] = $username;
+            // // Log the user in and redirect
+            // $_SESSION['user_id'] = $pdo->lastInsertId();
+            // $_SESSION['username'] = $username;
 
-            header("Location: main.php");
+            header("Location: login.php");
             exit;
         } 
             catch (PDOException $e) {
@@ -48,17 +48,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <h1 class="greeting">Sign Up</h1>
         <form method="post">
             <label for="username">Username</label>
-            <input type="text" id="username" name="username">
+            <input type="text" id="username" name="username" required>
             <br>
             <label for="email">Email</label>
-            <input type="email" id="email" name="email">
+            <input type="email" id="email" name="email" required>
             <br>
             <label for="password">Password</label>
-            <input type="password" id="password" name="password">
+            <input type="password" id="password" name="password" required>
             <br>
             <label for="submit"></label>
             <button type="submit" id="submit">Register</button>
         </form>
+        <?php if(!empty($errorMessage)) :?>
+            <p><?php echo $errorMessage?></p>
+        <?php endif; ?>
 
         <p>Already have an account? <a href="login.php">Log In</a></p>
     </div>

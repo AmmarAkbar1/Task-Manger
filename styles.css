@@ -93,6 +93,12 @@ input:-webkit-autofill {
     padding: 0.75em 2em;
 }
 
+.toolBanner .bannerActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .toolBanner .welcomeUser {
     margin: 0;
     font-size: 1.25em;
