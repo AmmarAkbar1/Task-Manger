@@ -25,7 +25,3 @@ CREATE TABLE tasks (
     KEY (user_id),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- the code should work after this but if it doesnt, ask me and I'll try to debug it
-
--- bananas
